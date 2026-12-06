@@ -1,0 +1,911 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مواقيت - معتز الأسمري</title>
+    <!-- خطوط عربية فاخرة: Amiri للعناوين والزخرفة و Tajawal و Cairo للواجهات والأرقام -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                        num: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldNight: '#041c17',
+                        emeraldDeep: '#082b23',
+                        royalGold: '#d4af37',
+                        goldBright: '#f4d06f',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* خلفية زخرفة النجمة الثمانية الإسلامية (ربع الحزب) بالأخضر الزمردي الداكن والذهبي الملكي */
+        .octagram-pattern {
+            background-color: #041c17;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.85' stroke-opacity='0.14'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Cpath d='M48 0V14M48 82V96M0 48H14M82 48H96'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* تدرج ذهبي ملكي للنصوص */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f4d06f 0%, #d4af37 50%, #9e7618 85%, #f4d06f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 26px rgba(212, 175, 55, 0.28);
+        }
+
+        /* تصميم البطاقات المزخرفة */
+        .ornate-card {
+            background: linear-gradient(155deg, rgba(8, 43, 35, 0.94) 0%, rgba(4, 28, 23, 0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.68), inset 0 0 24px rgba(212, 175, 55, 0.06);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .ornate-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(244, 208, 111, 0.75);
+            box-shadow: 0 18px 40px -8px rgba(0, 0, 0, 0.78), inset 0 0 28px rgba(212, 175, 55, 0.12);
+        }
+
+        /* بطاقة المناسبة الأقرب زمنياً */
+        .featured-card {
+            background: linear-gradient(135deg, rgba(12, 54, 44, 0.96) 0%, rgba(4, 28, 23, 0.99) 100%);
+            border: 1.5px solid rgba(244, 208, 111, 0.65);
+            box-shadow: 0 16px 45px -10px rgba(212, 175, 55, 0.22), inset 0 0 32px rgba(212, 175, 55, 0.1);
+        }
+
+        /* تثبيت عرض الأرقام لمنع اهتزاز العدادات كل ثانية */
+        .tabular-digits {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* حركة توهج ودوران ناعم للنجمة الثمانية */
+        @keyframes starGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.4));
+                transform: scale(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 26px rgba(244, 208, 111, 0.78));
+                transform: scale(1.03);
+            }
+        }
+
+        .animate-star-glow {
+            animation: starGlow 4.5s ease-in-out infinite;
+        }
+
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #031410;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8c6d1f;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="octagram-pattern text-amber-50 min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- =========================================================
+         1. واجهة المقدمة الفخمة (Splash Screen)
+         ========================================================= -->
+    <section id="splash-screen" class="relative min-h-screen flex flex-col items-center justify-center px-4 py-10 overflow-hidden border-b border-amber-500/30">
+        
+        <!-- زخارف النجمة الثمانية في الزوايا الأربعة -->
+        <svg class="absolute top-4 right-4 w-20 h-20 sm:w-28 sm:h-28 text-royalGold/55 pointer-events-none" viewBox="0 0 100 100" fill="none">
+            <path d="M4 4 H96 V10 H10 V96 H4 Z" fill="currentColor"/>
+            <g transform="translate(46, 46)">
+                <rect x="-16" y="-16" width="32" height="32" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="-16" y="-16" width="32" height="32" transform="rotate(45)" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="0" cy="0" r="5" fill="currentColor" opacity="0.7"/>
+            </g>
+        </svg>
+        <svg class="absolute top-4 left-4 w-20 h-20 sm:w-28 sm:h-28 text-royalGold/55 pointer-events-none -scale-x-100" viewBox="0 0 100 100" fill="none">
+            <path d="M4 4 H96 V10 H10 V96 H4 Z" fill="currentColor"/>
+            <g transform="translate(46, 46)">
+                <rect x="-16" y="-16" width="32" height="32" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="-16" y="-16" width="32" height="32" transform="rotate(45)" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="0" cy="0" r="5" fill="currentColor" opacity="0.7"/>
+            </g>
+        </svg>
+        <svg class="absolute bottom-4 right-4 w-20 h-20 sm:w-28 sm:h-28 text-royalGold/55 pointer-events-none -scale-y-100" viewBox="0 0 100 100" fill="none">
+            <path d="M4 4 H96 V10 H10 V96 H4 Z" fill="currentColor"/>
+            <g transform="translate(46, 46)">
+                <rect x="-16" y="-16" width="32" height="32" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="-16" y="-16" width="32" height="32" transform="rotate(45)" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="0" cy="0" r="5" fill="currentColor" opacity="0.7"/>
+            </g>
+        </svg>
+        <svg class="absolute bottom-4 left-4 w-20 h-20 sm:w-28 sm:h-28 text-royalGold/55 pointer-events-none scale-x-[-1] scale-y-[-1]" viewBox="0 0 100 100" fill="none">
+            <path d="M4 4 H96 V10 H10 V96 H4 Z" fill="currentColor"/>
+            <g transform="translate(46, 46)">
+                <rect x="-16" y="-16" width="32" height="32" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="-16" y="-16" width="32" height="32" transform="rotate(45)" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="0" cy="0" r="5" fill="currentColor" opacity="0.7"/>
+            </g>
+        </svg>
+
+        <!-- هالة ضوئية ذهبية خلف الإطار -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="w-[320px] h-[320px] sm:w-[540px] sm:h-[540px] rounded-full bg-royalGold/10 blur-3xl"></div>
+        </div>
+
+        <!-- الإطار المركزي للمقدمة -->
+        <div class="relative z-10 max-w-2xl w-full mx-auto text-center px-6 py-10 sm:py-12 rounded-3xl border-2 border-royalGold/50 bg-gradient-to-b from-emeraldDeep/92 to-emeraldNight/96 backdrop-blur-md shadow-[0_0_70px_rgba(212,175,55,0.22)]">
+            
+            <!-- إطار داخلي مزدوج -->
+            <div class="absolute inset-2.5 rounded-2xl border border-goldBright/25 pointer-events-none"></div>
+
+            <!-- شعار النجمة الثمانية الذهبية المتوهجة وبداخلها هلال ونجمة -->
+            <div class="flex justify-center mb-3 animate-star-glow">
+                <svg class="w-26 h-26 sm:w-30 sm:h-30" viewBox="0 0 140 140" fill="none">
+                    <circle cx="70" cy="70" r="62" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65"/>
+                    <rect x="34" y="34" width="72" height="72" rx="3" stroke="#f4d06f" stroke-width="2.2" fill="rgba(212, 175, 55, 0.08)"/>
+                    <rect x="34" y="34" width="72" height="72" rx="3" transform="rotate(45 70 70)" stroke="#d4af37" stroke-width="2.2" fill="rgba(212, 175, 55, 0.08)"/>
+                    <circle cx="70" cy="70" r="24" stroke="#f4d06f" stroke-width="1.5" fill="#041c17"/>
+                    <path d="M72 57a13 13 0 1 0 10.2 21A10.5 10.5 0 0 1 72 57z" fill="#f4d06f"/>
+                    <polygon points="81,62 82.4,65.2 85.8,65.5 83.2,67.8 84,71.2 81,69.4 78,71.2 78.8,67.8 76.2,65.5 79.6,65.2" fill="#f4d06f"/>
+                </svg>
+            </div>
+
+            <!-- البسملة -->
+            <div class="flex items-center justify-center gap-3 mb-1">
+                <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-l from-royalGold to-transparent"></span>
+                <span class="text-goldBright/90 text-xs sm:text-sm font-amiri tracking-wider">✦ بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ✦</span>
+                <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-r from-royalGold to-transparent"></span>
+            </div>
+
+            <!-- العنوان الرئيسي الكبير: مواقيت -->
+            <h1 class="font-amiri text-6xl sm:text-8xl md:text-9xl font-bold gold-gradient-text py-1 leading-tight select-none">
+                مواقيت
+            </h1>
+
+            <!-- خط زخرفي بنجمة ثمانية مصغرة -->
+            <div class="my-2.5 flex items-center justify-center gap-3">
+                <span class="h-[1px] w-20 sm:w-28 bg-gradient-to-l from-royalGold/85 to-transparent"></span>
+                <svg class="w-5 h-5 text-goldBright" viewBox="0 0 24 24" fill="none">
+                    <rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.8"/>
+                    <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                <span class="h-[1px] w-20 sm:w-28 bg-gradient-to-r from-royalGold/85 to-transparent"></span>
+            </div>
+
+            <!-- العنوان الفرعي الأصغر: معتز الأسمري -->
+            <p class="font-amiri text-xl sm:text-2xl text-amber-100 tracking-wide mb-4">
+                معتز الأسمري
+            </p>
+
+            <!-- بطاقة الساعة الحية والتاريخ الهجري والميلادي في المقدمة -->
+            <div class="max-w-lg mx-auto mb-6 p-3.5 rounded-2xl bg-emeraldNight/90 border border-royalGold/40 shadow-inner">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold mb-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>توقيت مكة المكرمة والرياض الرسمي (UTC+3)</span>
+                </div>
+                <div id="splash-clock" class="font-num text-2xl sm:text-3xl font-extrabold text-goldBright tabular-digits tracking-wide">
+                    --:--:--
+                </div>
+                <div id="splash-dates" class="text-xs sm:text-sm text-amber-100/90 mt-1 space-y-0.5">
+                    جاري ضبط التاريخ الهجري والميلادي...
+                </div>
+            </div>
+
+            <!-- زر الدخول إلى العدادات -->
+            <button onclick="enterDashboard()" class="group relative inline-flex items-center gap-3 px-9 py-3.5 rounded-full bg-gradient-to-r from-royalGold via-goldBright to-royalGold text-emeraldNight font-extrabold text-base sm:text-lg shadow-[0_0_28px_rgba(212,175,55,0.45)] hover:shadow-[0_0_42px_rgba(244,208,111,0.75)] transition-all duration-300 active:scale-95 cursor-pointer">
+                <span>دخول إلى العدادات</span>
+                <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2. لوحة العدادات التفاعلية (Dashboard)
+         ========================================================= -->
+    <main id="dashboard" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        
+        <!-- الشريط العلوي -->
+        <header class="ornate-card rounded-2xl p-4 sm:p-5 mb-7 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 text-center sm:text-right">
+                <!-- الشعار المصغر بالنجمة الثمانية -->
+                <div class="w-14 h-14 p-2 rounded-2xl bg-royalGold/15 border border-royalGold/45 flex items-center justify-center shrink-0">
+                    <svg class="w-9 h-9 text-goldBright" viewBox="0 0 40 40" fill="none">
+                        <rect x="9" y="9" width="22" height="22" stroke="currentColor" stroke-width="1.8"/>
+                        <rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)" stroke="currentColor" stroke-width="1.8"/>
+                        <circle cx="20" cy="20" r="4.5" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                        <h2 class="font-amiri text-2xl sm:text-3xl font-bold text-goldBright">مواقيت — معتز الأسمري</h2>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            توقيت مكة المكرمة والرياض الرسمي UTC+3
+                        </span>
+                    </div>
+                    <!-- الساعة الحية والتاريخ الهجري والميلادي الحالي -->
+                    <div id="live-datetime-bar" class="text-xs sm:text-sm text-emerald-100/90 mt-1.5">
+                        <div>جاري تحديث التاريخ والوقت...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار التصفية وزر العودة للمقدمة -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button onclick="setFilter('all')" id="btn-all" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-goldBright text-emeraldNight transition cursor-pointer">
+                    الكل
+                </button>
+                <button onclick="setFilter('religious')" id="btn-religious" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emeraldDeep text-amber-100 border border-royalGold/35 hover:border-goldBright transition cursor-pointer">
+                    المناسبات الدينية
+                </button>
+                <button onclick="setFilter('school')" id="btn-school" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emeraldDeep text-amber-100 border border-royalGold/35 hover:border-goldBright transition cursor-pointer">
+                    التقويم الدراسي
+                </button>
+                <button onclick="backToSplash()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emeraldNight text-goldBright border border-royalGold/50 hover:bg-royalGold hover:text-emeraldNight transition cursor-pointer flex items-center gap-1.5">
+                    <span>المقدمة</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- رسالة تنبيه داخلية -->
+        <div id="status-toast" class="hidden mb-6 px-4 py-3 rounded-xl bg-royalGold/20 border border-goldBright/55 text-amber-100 text-sm flex items-center justify-between">
+            <span id="status-toast-text">تم حفظ التعديل بنجاح.</span>
+            <button onclick="hideToast()" class="text-goldBright hover:text-white font-bold px-2 cursor-pointer">✕</button>
+        </div>
+
+        <!-- البطاقة البارزة للمناسبة الأقرب زمنياً -->
+        <section id="featured-event-section" class="mb-8">
+            <!-- يتم حقن البطاقة البارزة ديناميكياً -->
+        </section>
+
+        <!-- رأس قسم جميع العدادات -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h3 class="font-amiri text-2xl text-goldBright flex items-center gap-2.5">
+                <svg class="w-5 h-5 text-royalGold" viewBox="0 0 24 24" fill="none">
+                    <rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="1.8"/>
+                    <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                <span>جميع العدادات التنازلية الدقيقة</span>
+            </h3>
+            <button onclick="resetAllEvents()" class="text-xs px-3 py-1.5 rounded-lg bg-emeraldDeep/90 border border-royalGold/40 text-goldBright hover:bg-royalGold hover:text-emeraldNight transition cursor-pointer">
+                استعادة الضبط الرسمي الدقيق
+            </button>
+        </div>
+
+        <!-- شبكة بطاقات العدادات -->
+        <section id="countdown-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- يتم توليد البطاقات ديناميكياً -->
+        </section>
+
+        <!-- تذييل الصفحة -->
+        <footer class="mt-14 pt-6 border-t border-royalGold/25 text-center">
+            <div class="flex items-center justify-center gap-3 text-royalGold mb-1.5">
+                <span>❖</span>
+                <span class="font-amiri text-xl font-bold text-goldBright">تطبيق مواقيت • معتز الأسمري</span>
+                <span>❖</span>
+            </div>
+            <p class="text-xs text-emerald-100/70">
+                جميع العدادات مضبوطة بالثانية على التوقيت الرسمي للمملكة العربية السعودية (UTC+3) وتقويم أم القرى.
+            </p>
+        </footer>
+    </main>
+
+    <!-- =========================================================
+         3. نافذة تعديل التاريخ والوقت (Modal)
+         ========================================================= -->
+    <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="ornate-card rounded-2xl max-w-md w-full p-6 relative">
+            <div class="flex items-center justify-between border-b border-royalGold/30 pb-3 mb-4">
+                <div>
+                    <h3 id="modal-event-title" class="font-amiri text-2xl text-goldBright font-bold">تعديل الموعد</h3>
+                    <span class="text-[11px] text-emerald-300">حسب توقيت مكة المكرمة والرياض (UTC+3)</span>
+                </div>
+                <button onclick="closeEditModal()" class="w-8 h-8 rounded-lg bg-emeraldNight text-amber-200 hover:bg-goldBright hover:text-emeraldNight transition cursor-pointer">✕</button>
+            </div>
+            <form onsubmit="saveEventDate(event)" class="space-y-4">
+                <input type="hidden" id="modal-event-id">
+                <div>
+                    <label class="block text-sm text-amber-100 mb-1.5">التاريخ الجديد:</label>
+                    <input type="date" id="modal-date-input" required class="w-full px-4 py-2.5 rounded-xl bg-emeraldNight border border-royalGold/45 text-amber-50 focus:outline-none focus:border-goldBright">
+                </div>
+                <div>
+                    <label class="block text-sm text-amber-100 mb-1.5">الوقت بالدقيقة (توقيت السعودية UTC+3):</label>
+                    <input type="time" id="modal-time-input" required class="w-full px-4 py-2.5 rounded-xl bg-emeraldNight border border-royalGold/45 text-amber-50 focus:outline-none focus:border-goldBright">
+                </div>
+                <div class="flex items-center justify-between gap-3 pt-3 border-t border-royalGold/25">
+                    <button type="button" onclick="resetSingleEvent()" class="px-3.5 py-2 rounded-xl text-xs bg-emeraldDeep text-emerald-200 border border-emerald-600/50 hover:border-goldBright transition cursor-pointer">
+                        استعادة الضبط الرسمي
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl text-sm bg-emeraldNight text-amber-100 border border-royalGold/35 hover:bg-emeraldDeep transition cursor-pointer">
+                            إلغاء
+                        </button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-goldBright text-emeraldNight hover:bg-amber-300 transition cursor-pointer">
+                            حفظ الموعد
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // المنطقة الزمنية الرسمية للمملكة العربية السعودية (UTC+3)
+        const SAUDI_TZ = 'Asia/Riyadh';
+
+        // قائمة المناسبات الرسمية المضبوطة بإزاحة +03:00 الصريحة
+        const DEFAULT_EVENTS = [
+            {
+                id: 'ramadan',
+                category: 'religious',
+                title: 'شهر رمضان المبارك 1448هـ',
+                subtitle: 'بداية غرة رمضان (1 رمضان 1448هـ)',
+                defaultDate: '2027-02-09T00:00:00+03:00',
+                startAnchor: '2026-03-20T00:00:00+03:00',
+                hijriLabel: 'الثلاثاء 1 رمضان 1448هـ',
+                icon: '🌙'
+            },
+            {
+                id: 'eid-fitr',
+                category: 'religious',
+                title: 'عيد الفطر المبارك 1448هـ',
+                subtitle: 'أول أيام عيد الفطر السعيد (1 شوال 1448هـ)',
+                defaultDate: '2027-03-11T00:00:00+03:00',
+                startAnchor: '2026-03-20T00:00:00+03:00',
+                hijriLabel: 'الخميس 1 شوال 1448هـ',
+                icon: '✨'
+            },
+            {
+                id: 'eid-adha',
+                category: 'religious',
+                title: 'عيد الأضحى المبارك 1448هـ',
+                subtitle: 'يوم النحر الأكبر (10 ذو الحجة 1448هـ)',
+                defaultDate: '2027-05-18T00:00:00+03:00',
+                startAnchor: '2026-05-27T00:00:00+03:00',
+                hijriLabel: 'الثلاثاء 10 ذو الحجة 1448هـ',
+                icon: '🕋'
+            },
+            {
+                id: 'school-end',
+                category: 'school',
+                title: 'نهاية العام الدراسي 1448هـ',
+                subtitle: 'نهاية دوام الخميس وبداية الإجازة الصيفية (1:00 م)',
+                defaultDate: '2027-06-24T13:00:00+03:00',
+                startAnchor: '2026-08-23T07:00:00+03:00',
+                hijriLabel: 'الخميس 19 محرم 1449هـ',
+                icon: '🎓'
+            },
+            {
+                id: 'school-start',
+                category: 'school',
+                title: 'بداية العام الدراسي الجديد 1449هـ',
+                subtitle: 'انطلاقة الطابور الصباحي والعودة للمدارس (7:00 ص)',
+                defaultDate: '2027-08-29T07:00:00+03:00',
+                startAnchor: '2027-06-24T13:00:00+03:00',
+                hijriLabel: 'الأحد 26 ربيع الأول 1449هـ',
+                icon: '📚'
+            }
+        ];
+
+        const STORAGE_KEY = 'mawaqeet_riyadh_exact_v3';
+        let savedCustomDates = loadFromStorage();
+        let activeFilter = 'all';
+
+        function loadFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(savedCustomDates));
+            } catch (e) {
+                console.warn('تعذر الحفظ في التخزين المحلي');
+            }
+        }
+
+        // ضمان تفسير أي تاريخ بإزاحة +03:00 الرسمية
+        function ensureSaudiOffset(isoStr) {
+            if (!isoStr) return '';
+            if (isoStr.endsWith('+03:00') || isoStr.endsWith('Z')) return isoStr;
+            return `${isoStr}+03:00`;
+        }
+
+        function getEventTargetISO(ev) {
+            return ensureSaudiOffset(savedCustomDates[ev.id] || ev.defaultDate);
+        }
+
+        function getEventTargetDate(ev) {
+            return new Date(getEventTargetISO(ev));
+        }
+
+        // استخراج أجزاء التاريخ والوقت بتوقيت الرياض حصراً
+        function getSaudiParts(dateObj) {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: SAUDI_TZ,
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).formatToParts(dateObj);
+
+            const map = {};
+            parts.forEach(p => { map[p.type] = p.value; });
+            return {
+                year: map.year,
+                month: map.month,
+                day: map.day,
+                hour: map.hour === '24' ? '00' : map.hour,
+                minute: map.minute,
+                second: map.second
+            };
+        }
+
+        // تنسيق الساعة الحية بتوقيت مكة المكرمة والرياض (UTC+3)
+        function formatSaudiClock12h(dateObj) {
+            try {
+                return new Intl.DateTimeFormat('ar-SA', {
+                    timeZone: SAUDI_TZ,
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: true
+                }).format(dateObj);
+            } catch (e) {
+                const p = getSaudiParts(dateObj);
+                return `${p.hour}:${p.minute}:${p.second}`;
+            }
+        }
+
+        // تنسيق التاريخ الميلادي بالعربية بتوقيت السعودية
+        function formatGregorianDate(dateObj, includeTime = false) {
+            try {
+                const options = {
+                    timeZone: SAUDI_TZ,
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                };
+                if (includeTime) {
+                    options.hour = '2-digit';
+                    options.minute = '2-digit';
+                    options.hour12 = true;
+                }
+                return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', options).format(dateObj);
+            } catch (e) {
+                return dateObj.toLocaleDateString('ar-SA');
+            }
+        }
+
+        // تنسيق التاريخ الهجري وفق تقويم أم القرى بتوقيت السعودية
+        function formatHijriDate(dateObj) {
+            try {
+                return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+                    timeZone: SAUDI_TZ,
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(dateObj);
+            } catch (e) {
+                return '';
+            }
+        }
+
+        // زخرفة النجمة الثمانية للزوايا
+        function getCornerOctagramSVG(positionClass) {
+            return `
+            <svg class="w-8 h-8 text-royalGold/35 pointer-events-none ${positionClass}" viewBox="0 0 40 40" fill="none">
+                <rect x="10" y="10" width="20" height="20" stroke="currentColor" stroke-width="1.3"/>
+                <rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)" stroke="currentColor" stroke-width="1.3"/>
+                <circle cx="20" cy="20" r="3" fill="currentColor" opacity="0.6"/>
+            </svg>`;
+        }
+
+        // تحديد المناسبة الأقرب زمنياً
+        function getClosestUpcomingEvent() {
+            const nowMs = Date.now();
+            const upcoming = DEFAULT_EVENTS
+                .map(ev => ({ ev, targetMs: getEventTargetDate(ev).getTime() }))
+                .filter(item => item.targetMs > nowMs)
+                .sort((a, b) => a.targetMs - b.targetMs);
+            return upcoming.length > 0 ? upcoming[0].ev : DEFAULT_EVENTS[0];
+        }
+
+        // بناء البطاقة البارزة للمناسبة الأقرب زمنياً
+        function renderFeaturedCard() {
+            const container = document.getElementById('featured-event-section');
+            if (!container) return;
+
+            const closest = getClosestUpcomingEvent();
+            const targetDate = getEventTargetDate(closest);
+            const gregStr = formatGregorianDate(targetDate, true);
+            const isEdited = Boolean(savedCustomDates[closest.id]);
+            const hijriStr = (!isEdited && closest.hijriLabel) ? closest.hijriLabel : formatHijriDate(targetDate);
+
+            container.innerHTML = `
+            <div class="featured-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                ${getCornerOctagramSVG('absolute top-3 right-3')}
+                ${getCornerOctagramSVG('absolute top-3 left-3')}
+                ${getCornerOctagramSVG('absolute bottom-3 right-3')}
+                ${getCornerOctagramSVG('absolute bottom-3 left-3')}
+
+                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+                    <div class="text-center lg:text-right">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldBright/20 border border-goldBright/50 text-goldBright text-xs font-bold mb-3">
+                            <span>✦ المناسبة الأقرب زمنياً ✦</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-3">
+                            <span class="text-3xl sm:text-4xl">${closest.icon}</span>
+                            <h3 class="font-amiri text-3xl sm:text-4xl font-bold text-amber-100">${closest.title}</h3>
+                        </div>
+                        <p class="text-sm text-emerald-100/80 mt-1.5">${closest.subtitle}</p>
+                        <div class="mt-3 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-goldBright/95">
+                            <span class="px-3 py-1 rounded-lg bg-emeraldNight/80 border border-royalGold/30">📅 ${gregStr} (بتوقيت السعودية)</span>
+                            ${hijriStr ? `<span class="px-3 py-1 rounded-lg bg-emeraldNight/80 border border-royalGold/30">🌙 ${hijriStr}</span>` : ''}
+                        </div>
+                    </div>
+
+                    <!-- العداد الكبير للمناسبة الأقرب -->
+                    <div class="w-full max-w-md">
+                        <div class="grid grid-cols-4 gap-2.5 sm:gap-4 text-center">
+                            <div class="rounded-2xl bg-emeraldNight/95 border border-goldBright/45 py-3.5 px-2 shadow-inner">
+                                <div id="feat-days" class="font-num tabular-digits text-2xl sm:text-4xl font-extrabold text-goldBright">--</div>
+                                <div class="text-xs text-amber-100/80 mt-1">يوم</div>
+                            </div>
+                            <div class="rounded-2xl bg-emeraldNight/95 border border-goldBright/45 py-3.5 px-2 shadow-inner">
+                                <div id="feat-hours" class="font-num tabular-digits text-2xl sm:text-4xl font-extrabold text-amber-100">--</div>
+                                <div class="text-xs text-amber-100/80 mt-1">ساعة</div>
+                            </div>
+                            <div class="rounded-2xl bg-emeraldNight/95 border border-goldBright/45 py-3.5 px-2 shadow-inner">
+                                <div id="feat-mins" class="font-num tabular-digits text-2xl sm:text-4xl font-extrabold text-amber-100">--</div>
+                                <div class="text-xs text-amber-100/80 mt-1">دقيقة</div>
+                            </div>
+                            <div class="rounded-2xl bg-emeraldNight/95 border border-goldBright/45 py-3.5 px-2 shadow-inner">
+                                <div id="feat-secs" class="font-num tabular-digits text-2xl sm:text-4xl font-extrabold text-emerald-300">--</div>
+                                <div class="text-xs text-amber-100/80 mt-1">ثانية</div>
+                            </div>
+                        </div>
+                        <div id="feat-total-summary" class="text-center text-xs text-emerald-200/85 mt-2.5 tabular-digits">
+                            جاري حساب إجمالي الساعات والدقائق...
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // بناء بطاقات العدادات
+        function renderCountdownCards() {
+            renderFeaturedCard();
+
+            const grid = document.getElementById('countdown-grid');
+            const filteredEvents = DEFAULT_EVENTS.filter(ev => activeFilter === 'all' || ev.category === activeFilter);
+
+            grid.innerHTML = filteredEvents.map(ev => {
+                const targetDate = getEventTargetDate(ev);
+                const gregDate = formatGregorianDate(targetDate, true);
+                const isEdited = Boolean(savedCustomDates[ev.id]);
+                const hijriDate = (!isEdited && ev.hijriLabel) ? ev.hijriLabel : formatHijriDate(targetDate);
+
+                return `
+                <article class="ornate-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+                    <!-- زخارف النجمة الثمانية في الزوايا -->
+                    ${getCornerOctagramSVG('absolute bottom-2 left-2 opacity-60')}
+
+                    <div class="relative z-10">
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-royalGold/15 border border-royalGold/45 flex items-center justify-center text-2xl shrink-0">
+                                    ${ev.icon}
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h4 class="font-amiri text-xl sm:text-2xl font-bold text-goldBright">${ev.title}</h4>
+                                        ${isEdited ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-goldBright/20 text-goldBright border border-goldBright/40">معدّل يدوياً</span>' : ''}
+                                    </div>
+                                    <p class="text-xs text-emerald-100/75 mt-0.5">${ev.subtitle}</p>
+                                </div>
+                            </div>
+
+                            <button onclick="openEditModal('${ev.id}')" title="تعديل التاريخ والوقت (UTC+3)" class="p-2 rounded-xl bg-emeraldNight/90 text-goldBright border border-royalGold/40 hover:bg-goldBright hover:text-emeraldNight transition cursor-pointer shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- العداد الرقمي الحي -->
+                        <div class="grid grid-cols-4 gap-2 text-center my-5">
+                            <div class="rounded-xl bg-emeraldNight/95 border border-royalGold/35 py-3 px-1">
+                                <div id="days-${ev.id}" class="font-num tabular-digits text-2xl sm:text-3xl font-extrabold text-goldBright">--</div>
+                                <div class="text-[11px] text-amber-100/75 mt-1">يوم</div>
+                            </div>
+                            <div class="rounded-xl bg-emeraldNight/95 border border-royalGold/35 py-3 px-1">
+                                <div id="hours-${ev.id}" class="font-num tabular-digits text-2xl sm:text-3xl font-extrabold text-amber-100">--</div>
+                                <div class="text-[11px] text-amber-100/75 mt-1">ساعة</div>
+                            </div>
+                            <div class="rounded-xl bg-emeraldNight/95 border border-royalGold/35 py-3 px-1">
+                                <div id="mins-${ev.id}" class="font-num tabular-digits text-2xl sm:text-3xl font-extrabold text-amber-100">--</div>
+                                <div class="text-[11px] text-amber-100/75 mt-1">دقيقة</div>
+                            </div>
+                            <div class="rounded-xl bg-emeraldNight/95 border border-royalGold/35 py-3 px-1">
+                                <div id="secs-${ev.id}" class="font-num tabular-digits text-2xl sm:text-3xl font-extrabold text-emerald-300">--</div>
+                                <div class="text-[11px] text-amber-100/75 mt-1">ثانية</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- التواريخ وشريط التقدم وإجمالي الساعات والدقائق -->
+                    <div class="relative z-10 pt-3 border-t border-royalGold/25">
+                        <div class="text-xs text-amber-100/90 space-y-1 mb-2.5">
+                            <div>📅 ${gregDate}</div>
+                            ${hijriDate ? `<div class="text-goldBright/95">🌙 ${hijriDate}</div>` : ''}
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-emeraldNight overflow-hidden border border-royalGold/30">
+                            <div id="bar-${ev.id}" class="h-full bg-gradient-to-l from-goldBright via-royalGold to-amber-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between items-center mt-1.5 text-[11px] text-emerald-100/80">
+                            <span id="note-${ev.id}">جاري الحساب...</span>
+                            <span id="pct-${ev.id}" class="text-goldBright font-bold tabular-digits">0%</span>
+                        </div>
+                        <div id="totals-${ev.id}" class="mt-1 text-[10px] text-emerald-200/70 tabular-digits">
+                            إجمالي المتبقي: -- ساعة | -- دقيقة
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            updateAllTimers();
+        }
+
+        // تحديث الساعة والعدادات بدقة تامة وفق توقيت السعودية (UTC+3)
+        function updateAllTimers() {
+            const nowMs = Date.now();
+            const now = new Date(nowMs);
+
+            const timeStr = formatSaudiClock12h(now);
+            const gregToday = formatGregorianDate(now, false);
+            const hijriToday = formatHijriDate(now);
+
+            // 1. تحديث الساعة والتاريخ في شاشة المقدمة
+            const splashClock = document.getElementById('splash-clock');
+            const splashDates = document.getElementById('splash-dates');
+            if (splashClock) splashClock.textContent = timeStr;
+            if (splashDates) {
+                splashDates.innerHTML = `
+                    <div>📅 ${gregToday}</div>
+                    ${hijriToday ? `<div class="text-goldBright">🌙 ${hijriToday}</div>` : ''}
+                `;
+            }
+
+            // 2. تحديث الشريط العلوي في لوحة العدادات
+            const liveBar = document.getElementById('live-datetime-bar');
+            if (liveBar) {
+                liveBar.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+                        <span>📅 ${gregToday}</span>
+                        ${hijriToday ? `<span class="text-goldBright">• 🌙 ${hijriToday}</span>` : ''}
+                        <span class="text-emerald-300 font-bold tabular-digits">• 🕒 ${timeStr}</span>
+                    </div>
+                `;
+            }
+
+            // 3. تحديث عداد البطاقة البارزة
+            const closest = getClosestUpcomingEvent();
+            const featDiff = Math.max(getEventTargetDate(closest).getTime() - nowMs, 0);
+            const fDays = Math.floor(featDiff / (1000 * 60 * 60 * 24));
+            const fHours = Math.floor((featDiff / (1000 * 60 * 60)) % 24);
+            const fMins = Math.floor((featDiff / (1000 * 60)) % 60);
+            const fSecs = Math.floor((featDiff / 1000) % 60);
+
+            const featDaysEl = document.getElementById('feat-days');
+            if (featDaysEl) {
+                featDaysEl.textContent = fDays;
+                document.getElementById('feat-hours').textContent = String(fHours).padStart(2, '0');
+                document.getElementById('feat-mins').textContent = String(fMins).padStart(2, '0');
+                document.getElementById('feat-secs').textContent = String(fSecs).padStart(2, '0');
+
+                const totalFeatHours = Math.floor(featDiff / (1000 * 60 * 60)).toLocaleString('en-US');
+                const totalFeatMins = Math.floor(featDiff / (1000 * 60)).toLocaleString('en-US');
+                const featSummary = document.getElementById('feat-total-summary');
+                if (featSummary) {
+                    featSummary.textContent = `إجمالي المتبقي: ${totalFeatHours} ساعة • ${totalFeatMins} دقيقة`;
+                }
+            }
+
+            // 4. تحديث جميع بطاقات الشبكة
+            DEFAULT_EVENTS.forEach(ev => {
+                const daysEl = document.getElementById(`days-${ev.id}`);
+                if (!daysEl) return;
+
+                const targetMs = getEventTargetDate(ev).getTime();
+                const anchorMs = new Date(ev.startAnchor).getTime();
+                const diff = targetMs - nowMs;
+
+                if (diff <= 0) {
+                    daysEl.textContent = '0';
+                    document.getElementById(`hours-${ev.id}`).textContent = '00';
+                    document.getElementById(`mins-${ev.id}`).textContent = '00';
+                    document.getElementById(`secs-${ev.id}`).textContent = '00';
+                    document.getElementById(`bar-${ev.id}`).style.width = '100%';
+                    document.getElementById(`pct-${ev.id}`).textContent = '100%';
+                    document.getElementById(`note-${ev.id}`).textContent = '✨ حان الموعد!';
+                    document.getElementById(`totals-${ev.id}`).textContent = 'إجمالي المتبقي: 0 ساعة | 0 دقيقة';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                daysEl.textContent = days;
+                document.getElementById(`hours-${ev.id}`).textContent = String(hours).padStart(2, '0');
+                document.getElementById(`mins-${ev.id}`).textContent = String(mins).padStart(2, '0');
+                document.getElementById(`secs-${ev.id}`).textContent = String(secs).padStart(2, '0');
+
+                const totalSpan = Math.max(targetMs - anchorMs, 1);
+                const elapsedSpan = Math.max(nowMs - anchorMs, 0);
+                const progressRaw = Math.min(100, Math.max(0, (elapsedSpan / totalSpan) * 100));
+                const progressDisplay = progressRaw.toFixed(1);
+
+                document.getElementById(`bar-${ev.id}`).style.width = `${Math.max(2, progressRaw)}%`;
+                document.getElementById(`pct-${ev.id}`).textContent = `${progressDisplay}%`;
+
+                const monthsApprox = Math.floor(days / 30);
+                document.getElementById(`note-${ev.id}`).textContent =
+                    monthsApprox >= 1 ? `حوالي ${monthsApprox} شهر و ${days % 30} يوم` : `متبقي ${days} يوم`;
+
+                const totalHours = Math.floor(diff / (1000 * 60 * 60)).toLocaleString('en-US');
+                const totalMins = Math.floor(diff / (1000 * 60)).toLocaleString('en-US');
+                document.getElementById(`totals-${ev.id}`).textContent =
+                    `إجمالي المتبقي: ${totalHours} ساعة | ${totalMins} دقيقة`;
+            });
+        }
+
+        // حلقة مؤقت عالية الدقة تضبط نفسها على بداية كل ثانية بالضبط (000ms) دون انحراف
+        function startDriftFreeClock() {
+            function tick() {
+                updateAllTimers();
+                const msUntilNextSecond = 1000 - (Date.now() % 1000);
+                setTimeout(tick, msUntilNextSecond);
+            }
+            tick();
+        }
+
+        // تصفية البطاقات
+        function setFilter(filterKey) {
+            activeFilter = filterKey;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emeraldDeep text-amber-100 border border-royalGold/35 hover:border-goldBright transition cursor-pointer';
+            });
+            const selectedBtn = document.getElementById(`btn-${filterKey}`);
+            if (selectedBtn) {
+                selectedBtn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-goldBright text-emeraldNight transition cursor-pointer';
+            }
+            renderCountdownCards();
+        }
+
+        // التنقل السلس بين المقدمة ولوحة العدادات
+        function enterDashboard() {
+            const dash = document.getElementById('dashboard');
+            if (dash) dash.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function backToSplash() {
+            const splash = document.getElementById('splash-screen');
+            if (splash) splash.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // إدارة نافذة تعديل التاريخ والوقت بتوقيت السعودية (+03:00)
+        function openEditModal(eventId) {
+            const ev = DEFAULT_EVENTS.find(item => item.id === eventId);
+            if (!ev) return;
+
+            const currentTarget = getEventTargetDate(ev);
+            const saudiParts = getSaudiParts(currentTarget);
+
+            document.getElementById('modal-event-id').value = ev.id;
+            document.getElementById('modal-event-title').textContent = `تعديل موعد: ${ev.title}`;
+            document.getElementById('modal-date-input').value = `${saudiParts.year}-${saudiParts.month}-${saudiParts.day}`;
+            document.getElementById('modal-time-input').value = `${saudiParts.hour}:${saudiParts.minute}`;
+
+            const modal = document.getElementById('edit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('edit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveEventDate(e) {
+            e.preventDefault();
+            const id = document.getElementById('modal-event-id').value;
+            const dateStr = document.getElementById('modal-date-input').value;
+            const timeStr = document.getElementById('modal-time-input').value || '00:00';
+
+            if (id && dateStr) {
+                savedCustomDates[id] = `${dateStr}T${timeStr}:00+03:00`;
+                saveToStorage();
+                closeEditModal();
+                renderCountdownCards();
+                showToast('تم حفظ الموعد الجديد بتوقيت السعودية (UTC+3) بنجاح.');
+            }
+        }
+
+        function resetSingleEvent() {
+            const id = document.getElementById('modal-event-id').value;
+            if (id && savedCustomDates[id]) {
+                delete savedCustomDates[id];
+                saveToStorage();
+            }
+            closeEditModal();
+            renderCountdownCards();
+            showToast('تمت استعادة الضبط الرسمي الدقيق للمناسبة.');
+        }
+
+        function resetAllEvents() {
+            savedCustomDates = {};
+            saveToStorage();
+            renderCountdownCards();
+            showToast('تمت استعادة الضبط الرسمي الدقيق لجميع المناسبات بتوقيت السعودية.');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('status-toast');
+            const text = document.getElementById('status-toast-text');
+            text.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        function hideToast() {
+            document.getElementById('status-toast').classList.add('hidden');
+        }
+
+        // بدء التشغيل
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCountdownCards();
+            startDriftFreeClock();
+        });
+    </script>
+</body>
+</html>
+```
